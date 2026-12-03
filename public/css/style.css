@@ -189,3 +189,37 @@ footer a {
         flex-wrap: wrap;
     }
 }
+
+/* Profile Page */
+
+.profile-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #795D48;
+    color: white;
+    font-size: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 20px auto;
+}
+
+.profile-section {
+    background: #EDE4D8;
+    padding: 24px;
+    margin: 20px auto;
+    max-width: 600px;
+    text-align: left;
+    border-radius: 8px;
+}
+
+.profile-section h2 {
+    margin-top: 0;
+    border-bottom: 1px solid #C9B49A;
+    padding-bottom: 10px;
+}
+
+.profile-section p {
+    margin: 10px 0;
+}
