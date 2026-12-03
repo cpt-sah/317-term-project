@@ -1,0 +1,25 @@
+extends layout.pug
+block content
+  section.hero
+    .hero-text
+      p.eyebrow THE LUMIÈRE COLLECTION
+      h1 A little light, a little luxury.
+      p Discover candles for every mood and every moment.
+      a.button(href='/shop.html') Start Shopping
+    img(src='/images/banner.svg' alt='Illustration of candles')
+  section.collection
+    h2 Shop by Category
+    .product-grid
+      each category in ['Scented Candles', 'Decorative Candles', 'Gift Sets']
+        a.product(href='/shop.html')
+          img(src='/images/candle.svg' alt=category)
+          h3= category
+  section.collection
+    h2 Best Sellers
+    .product-grid
+      each product in [{name:'Vanilla Bliss',price:'$24.00',slug:'vanilla-bliss'},{name:'Warm Sandalwood',price:'$28.00',slug:'warm-sandalwood'},{name:'Lavender Dream',price:'$22.00',slug:'lavender-dream'}]
+        a.product(href='/products/'+product.slug+'.html')
+          img(src='/images/candle.svg' alt=product.name)
+          h3= product.name
+          p= product.price
+    a.button(href='/shop.html') View All
