@@ -1,86 +1,273 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Lumière | Light your moments</title>
-    <link rel="stylesheet" href="/css/style.css">
-  </head>
-  <body>
-    <header>
-      <div class="top-bar"><a class="logo" href="/">Lumière</a>
-        <div class="account-links"><a href="/login.html">Account</a><a href="/profile.html">Profile</a><a href="/cart.html">Cart</a></div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lumière offers scented candles, decorative candles, and candle gift sets.">
+  <title>Shop All | Lumière</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="announcement">Light your moments. Discover the Lumière collection.</div>
+  <div class="header-container">
+    <div class="top-bar">
+      <a href="index.html" class="logo" aria-label="Lumière homepage">Lumière</a>
+      <div class="account-links">
+        <a href="profile.html">My Profile</a>
+        <a href="login.html">Log In</a>
+        <a href="cart.html">Cart</a>
       </div>
-      <nav><a href="/">Home</a><a href="/shop.html">Shop All</a><a href="/about.html">About Us</a><a href="/faq.html">FAQ</a></nav>
-      <form class="search" action="/search.html" method="get">
-        <input type="search" name="q" placeholder="Search candles..." aria-label="Search candles">
-        <button type="submit">Search</button>
-      </form>
-    </header>
-    <main>
-      <div class="shop-heading">
-        <h1>Shop All</h1>
-        <p>Discover our collection of scented and decorative candles.</p>
-      </div>
-      <div class="shop-grid">
-        <div class="shop-card"><a href="/products/vanilla-bliss.html"><img src="/images/candles/vanilla-bliss.jpeg" alt="Vanilla Bliss">
-            <h3>Vanilla Bliss</h3>
-            <p>Scented Candle</p>
-            <p class="product-price">$24.00</p></a></div>
-        <div class="shop-card"><a href="/products/lavender-dream.html"><img src="/images/candles/lavender-dream.jpeg" alt="Lavender Dream">
-            <h3>Lavender Dream</h3>
-            <p>Scented Candle</p>
-            <p class="product-price">$22.00</p></a></div>
-        <div class="shop-card"><a href="/products/warm-sandalwood.html"><img src="/images/candles/warm-sandalwood.jpeg" alt="Warm Sandalwood">
-            <h3>Warm Sandalwood</h3>
-            <p>Scented Candle</p>
-            <p class="product-price">$28.00</p></a></div>
-        <div class="shop-card"><a href="/products/amber-glow.html"><img src="/images/candles/amber-glow.jpeg" alt="Amber Glow">
-            <h3>Amber Glow</h3>
-            <p>Scented Candle</p>
-            <p class="product-price">$26.00</p></a></div>
-        <div class="shop-card"><a href="/products/rose-garden.html"><img src="/images/candles/rose-garden.jpeg" alt="Rose Garden">
-            <h3>Rose Garden</h3>
-            <p>Scented Candle</p>
-            <p class="product-price">$24.00</p></a></div>
-        <div class="shop-card"><a href="/products/bubble.html"><img src="/images/candles/bubble.jpeg" alt="Bubble">
-            <h3>Bubble</h3>
-            <p>Decorative Candle</p>
-            <p class="product-price">$16.00</p></a></div>
-        <div class="shop-card"><a href="/products/spiral.html"><img src="/images/candles/spiral.jpeg" alt="Spiral">
-            <h3>Spiral</h3>
-            <p>Decorative Candle</p>
-            <p class="product-price">$18.00</p></a></div>
-        <div class="shop-card"><a href="/products/rose.html"><img src="/images/candles/rose.jpeg" alt="Rose">
-            <h3>Rose</h3>
-            <p>Decorative Candle</p>
-            <p class="product-price">$15.00</p></a></div>
-        <div class="shop-card"><a href="/products/cloud.html"><img src="/images/candles/cloud.jpeg" alt="Cloud">
-            <h3>Cloud</h3>
-            <p>Decorative Candle</p>
-            <p class="product-price">$16.00</p></a></div>
-        <div class="shop-card"><a href="/products/ribbed-pillar.html"><img src="/images/candles/ribbed-pillar.jpeg" alt="Ribbed Pillar">
-            <h3>Ribbed Pillar</h3>
-            <p>Decorative Candle</p>
-            <p class="product-price">$20.00</p></a></div>
-      </div>
-    </main>
-    <footer>
-      <div class="footer-grid">
-        <div>
-          <h2>Lumière</h2>
-          <p>Light your moments.</p>
-        </div>
-        <div>
-          <h3>Quick Links</h3><a href="/">Home</a><a href="/shop.html">Shop All</a><a href="/about.html">About Us</a><a href="/faq.html">FAQ</a><a href="/login.html">My Account</a>
-        </div>
-        <div>
-          <h3>Contact Us</h3>
-          <p>Email: Lumiere@example.com</p>
-          <p>Instagram | Facebook</p>
-        </div>
-      </div>
-      <p class="copyright">© 2026 Lumière</p>
-    </footer>
-  </body>
+    </div>
+    <nav class="primary-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="shop.html" aria-current="page">Shop All</a>
+      <a href="about.html">About Us</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+    <!-- Search submits to Shop All for now; filtering needs JavaScript or a server later. -->
+    <form class="search" action="shop.html" method="get" role="search">
+      <input type="search" name="q" placeholder="Search candles, scents, and gifts..." aria-label="Search candles">
+      <button type="submit">Search</button>
+    </form>
+  </div>
+</header>
+<main id="main-content">
+  <section class="page-heading">
+    <p class="eyebrow">DISCOVER LUMIÈRE</p>
+    <h1>Shop All Candles</h1>
+    <p>Explore our twenty scented, decorative, and gift candles.</p>
+  </section>
+  <div class="shop-filter" aria-label="Jump to category">
+    <a class="selected-filter" href="shop.html">All 20 Products</a>
+    <a href="#scented">Scented Candles</a>
+    <a href="#decorative">Decorative Candles</a>
+    <a href="#gifts">Gift Sets</a>
+  </div>
+  <p class="shop-intro">Select a category to jump to its products.</p>
+  <section class="shop-section" id="scented" aria-labelledby="scented-title">
+    <h2 id="scented-title">Scented Candles</h2>
+    <div class="product-grid shop-grid">
+<a class="product-card" href="products/vanilla-bliss.html">
+  <img src="images/candles/vanilla-bliss.jpeg" alt="Vanilla Bliss candle" loading="lazy">
+  <div class="product-card-body">
+    <p class="card-category">Scented Candles</p>
+    <h3>Vanilla Bliss</h3>
+    <p class="product-price">$24.00</p>
+    <span class="text-link">View Details ↗</span>
+  </div>
+</a>
+<a class="product-card" href="products/warm-sandalwood.html">
+  <img src="images/candles/warm-sandalwood.jpeg" alt="Warm Sandalwood candle" loading="lazy">
+  <div class="product-card-body">
+    <p class="card-category">Scented Candles</p>
+    <h3>Warm Sandalwood</h3>
+    <p class="product-price">$28.00</p>
+    <span class="text-link">View Details ↗</span>
+  </div>
+</a>
+<a class="product-card" href="products/lavender-dream.html">
+  <img src="images/candles/lavender-dream.jpeg" alt="Lavender Dream candle" loading="lazy">
+  <div class="product-card-body">
+    <p class="card-category">Scented Candles</p>
+    <h3>Lavender Dream</h3>
+    <p class="product-price">$22.00</p>
+    <span class="text-link">View Details ↗</span>
+  </div>
+</a>
+<a class="product-card" href="products/citrus-sunrise.html">
+  <img src="images/candles/citrus-sunrise.jpeg" alt="Citrus Sunrise candle" loading="lazy">
+  <div class="product-card-body">
+    <p class="card-category">Scented Candles</p>
+    <h3>Citrus Sunrise</h3>
+    <p class="product-price">$23.00</p>
+    <span class="text-link">View Details ↗</span>
+  </div>
+</a>
+<a class="product-card" href="products/ocean-breeze.html">
+  <img src="images/candles/ocean-breeze.jpeg" alt="Ocean Breeze candle" loading="lazy">
+  <div class="product-card-body">
+    <p class="card-category">Scented Candles</p>
+    <h3>Ocean Breeze</h3>
+    <p class="product-price">$26.00</p>
+    <span class="text-link">View Details ↗</span>
+  </div>
+</a>
+<a class="product-card" href="products/midnight-jasmine.html">
+  <img src="images/candles/midnight-jasmine.jpeg" alt="Midnight Jasmine candle" loading="lazy">
+  <div class="product-card-body">
+    <p class="card-category">Scented Candles</p>
+    <h3>Midnight Jasmine</h3>
+    <p class="product-price">$27.00</p>
+    <span class="text-link">View Details ↗</span>
+  </div>
+</a>
+<a class="product-card" href="products/cedar-retreat.html">
+  <img src="images/candles/cedar-retreat.jpeg" alt="Cedar Retreat candle" loading="lazy">
+  <div class="product-card-body">
+    <p class="card-category">Scented Candles</p>
+    <h3>Cedar Retreat</h3>
+    <p class="product-price">$29.00</p>
+    <span class="text-link">View Details ↗</span>
+  </div>
+</a>
+<a class="product-card" href="products/rose-garden.html">
+  <img src="images/candles/rose-garden.jpeg" alt="Rose Garden candle" loading="lazy">
+  <div class="product-card-body">
+    <p class="card-category">Scented Candles</p>
+    <h3>Rose Garden</h3>
+    <p class="product-price">$25.00</p>
+    <span class="text-link">View Details ↗</span>
+  </div>
+</a>
+<a class="product-card" href="products/fresh-linen.html">
+  <img src="images/candles/fresh-linen.jpeg" alt="Fresh Linen candle" loading="lazy">
+  <div class="product-card-body">
+    <p class="card-category">Scented Candles</p>
+    <h3>Fresh Linen</h3>
+    <p class="product-price">$23.00</p>
+    <span class="text-link">View Details ↗</span>
+  </div>
+</a>
+<a class="product-card" href="products/spiced-amber.html">
+  <img src="images/candles/spiced-amber.jpeg" alt="Spiced Amber candle" loading="lazy">
+  <div class="product-card-body">
+    <p class="card-category">Scented Candles</p>
+    <h3>Spiced Amber</h3>
+    <p class="product-price">$30.00</p>
+    <span class="text-link">View Details ↗</span>
+  </div>
+</a>
+    </div>
+  </section>
+  <section class="shop-section" id="decorative" aria-labelledby="decorative-title">
+    <h2 id="decorative-title">Decorative Candles</h2>
+    <div class="product-grid shop-grid">
+<a class="product-card" href="products/ribbed-pillar.html">
+  <img src="images/candles/ribbed-pillar.jpeg" alt="Ribbed Pillar candle" loading="lazy">
+  <div class="product-card-body">
+    <p class="card-category">Decorative Candles</p>
+    <h3>Ribbed Pillar</h3>
+    <p class="product-price">$19.00</p>
+    <span class="text-link">View Details ↗</span>
+  </div>
+</a>
+<a class="product-card" href="products/twist-taper-pair.html">
+  <img src="images/candles/twist-taper-pair.jpeg" alt="Twist Taper Pair candle" loading="lazy">
+  <div class="product-card-body">
+    <p class="card-category">Decorative Candles</p>
+    <h3>Twist Taper Pair</h3>
+    <p class="product-price">$18.00</p>
+    <span class="text-link">View Details ↗</span>
+  </div>
+</a>
+<a class="product-card" href="products/arch-candle.html">
+  <img src="images/candles/arch-candle.jpeg" alt="Arch Candle candle" loading="lazy">
+  <div class="product-card-body">
+    <p class="card-category">Decorative Candles</p>
+    <h3>Arch Candle</h3>
+    <p class="product-price">$21.00</p>
+    <span class="text-link">View Details ↗</span>
+  </div>
+</a>
+<a class="product-card" href="products/bubble-cube.html">
+  <img src="images/candles/bubble-cube.jpeg" alt="Bubble Cube candle" loading="lazy">
+  <div class="product-card-body">
+    <p class="card-category">Decorative Candles</p>
+    <h3>Bubble Cube</h3>
+    <p class="product-price">$16.00</p>
+    <span class="text-link">View Details ↗</span>
+  </div>
+</a>
+<a class="product-card" href="products/fluted-column.html">
+  <img src="images/candles/fluted-column.jpeg" alt="Fluted Column candle" loading="lazy">
+  <div class="product-card-body">
+    <p class="card-category">Decorative Candles</p>
+    <h3>Fluted Column</h3>
+    <p class="product-price">$22.00</p>
+    <span class="text-link">View Details ↗</span>
+  </div>
+</a>
+    </div>
+  </section>
+  <section class="shop-section" id="gifts" aria-labelledby="gifts-title">
+    <h2 id="gifts-title">Gift Sets</h2>
+    <div class="product-grid shop-grid">
+<a class="product-card" href="products/the-cozy-duo.html">
+  <img src="images/candles/the-cozy-duo.jpeg" alt="The Cozy Duo candle" loading="lazy">
+  <div class="product-card-body">
+    <p class="card-category">Gift Sets</p>
+    <h3>The Cozy Duo</h3>
+    <p class="product-price">$44.00</p>
+    <span class="text-link">View Details ↗</span>
+  </div>
+</a>
+<a class="product-card" href="products/calm-evenings-set.html">
+  <img src="images/candles/calm-evenings-set.jpeg" alt="Calm Evenings Set candle" loading="lazy">
+  <div class="product-card-body">
+    <p class="card-category">Gift Sets</p>
+    <h3>Calm Evenings Set</h3>
+    <p class="product-price">$42.00</p>
+    <span class="text-link">View Details ↗</span>
+  </div>
+</a>
+<a class="product-card" href="products/discovery-trio.html">
+  <img src="images/candles/discovery-trio.jpeg" alt="Discovery Trio candle" loading="lazy">
+  <div class="product-card-body">
+    <p class="card-category">Gift Sets</p>
+    <h3>Discovery Trio</h3>
+    <p class="product-price">$54.00</p>
+    <span class="text-link">View Details ↗</span>
+  </div>
+</a>
+<a class="product-card" href="products/celebration-box.html">
+  <img src="images/candles/celebration-box.jpeg" alt="Celebration Box candle" loading="lazy">
+  <div class="product-card-body">
+    <p class="card-category">Gift Sets</p>
+    <h3>Celebration Box</h3>
+    <p class="product-price">$58.00</p>
+    <span class="text-link">View Details ↗</span>
+  </div>
+</a>
+<a class="product-card" href="products/self-care-bundle.html">
+  <img src="images/candles/self-care-bundle.jpeg" alt="Self-Care Bundle candle" loading="lazy">
+  <div class="product-card-body">
+    <p class="card-category">Gift Sets</p>
+    <h3>Self-Care Bundle</h3>
+    <p class="product-price">$49.00</p>
+    <span class="text-link">View Details ↗</span>
+  </div>
+</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <h2>Lumière</h2>
+      <p class="tagline">A little light, a little luxury.</p>
+      <p>Thoughtfully designed candles for everyday rituals and special moments.</p>
+    </div>
+    <div>
+      <h3>Quick Links</h3>
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop All</a>
+      <a href="about.html">About Us</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+    <div>
+      <h3>My Account</h3>
+      <a href="login.html">Log In</a>
+      <a href="profile.html">Profile</a>
+      <a href="cart.html">Cart</a>
+    </div>
+    <div>
+      <h3>Contact Us</h3>
+      <p>Email: hello@lumiere.example</p>
+      <p>Student website prototype</p>
+    </div>
+  </div>
+  <p class="copyright">© 2026 Lumière. Educational mock storefront.</p>
+</footer>
+</body>
 </html>
