@@ -1,0 +1,102 @@
+[
+    {
+        "id": "vanilla-bliss",
+        "name": "Vanilla Bliss",
+        "category": "Scented Candle",
+        "price": 24,
+        "image": "vanilla-bliss.jpeg",
+        "description": "A sweet and creamy vanilla fragrance for cozy evenings.",
+        "size": "8 oz",
+        "material": "Soy wax"
+    },
+    {
+        "id": "lavender-dream",
+        "name": "Lavender Dream",
+        "category": "Scented Candle",
+        "price": 22,
+        "image": "lavender-dream.jpeg",
+        "description": "A soft lavender fragrance for peaceful and relaxing moments.",
+        "size": "8 oz",
+        "material": "Soy wax"
+    },
+    {
+        "id": "warm-sandalwood",
+        "name": "Warm Sandalwood",
+        "category": "Scented Candle",
+        "price": 28,
+        "image": "warm-sandalwood.jpeg",
+        "description": "A rich woody fragrance with warm and earthy notes.",
+        "size": "10 oz",
+        "material": "Soy wax"
+    },
+    {
+        "id": "amber-glow",
+        "name": "Amber Glow",
+        "category": "Scented Candle",
+        "price": 26,
+        "image": "amber-glow.jpeg",
+        "description": "A comforting blend of golden amber and soft musk.",
+        "size": "10 oz",
+        "material": "Soy wax"
+    },
+    {
+        "id": "rose-garden",
+        "name": "Rose Garden",
+        "category": "Scented Candle",
+        "price": 24,
+        "image": "rose-garden.jpeg",
+        "description": "A fresh and romantic fragrance inspired by blooming roses.",
+        "size": "8 oz",
+        "material": "Soy wax"
+    },
+    {
+        "id": "bubble",
+        "name": "Bubble",
+        "category": "Decorative Candle",
+        "price": 16,
+        "image": "bubble.jpeg",
+        "description": "A playful geometric candle for a modern minimalist home.",
+        "size": "3 x 3 inches",
+        "material": "Soy wax"
+    },
+    {
+        "id": "spiral",
+        "name": "Spiral",
+        "category": "Decorative Candle",
+        "price": 18,
+        "image": "spiral.jpeg",
+        "description": "An elegant spiral-shaped candle with a sculptural design.",
+        "size": "5 inches tall",
+        "material": "Soy wax"
+    },
+    {
+        "id": "rose",
+        "name": "Rose",
+        "category": "Decorative Candle",
+        "price": 15,
+        "image": "rose.jpeg",
+        "description": "A delicate flower-shaped candle inspired by nature.",
+        "size": "3 inches wide",
+        "material": "Soy wax"
+    },
+    {
+        "id": "cloud",
+        "name": "Cloud",
+        "category": "Decorative Candle",
+        "price": 16,
+        "image": "cloud.jpeg",
+        "description": "A soft cloud-shaped candle that adds charm to any room.",
+        "size": "4 inches wide",
+        "material": "Soy wax"
+    },
+    {
+        "id": "ribbed-pillar",
+        "name": "Ribbed Pillar",
+        "category": "Decorative Candle",
+        "price": 20,
+        "image": "ribbed-pillar.jpeg",
+        "description": "A timeless pillar candle with an elegant textured design.",
+        "size": "6 inches tall",
+        "material": "Soy wax"
+    }
+]

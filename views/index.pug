@@ -1,4 +1,5 @@
 extends layout.pug
+
 block content
   section.hero
     .hero-text
@@ -6,20 +7,30 @@ block content
       h1 A little light, a little luxury.
       p Discover candles for every mood and every moment.
       a.button(href='/shop.html') Start Shopping
-    img(src='/images/banner.svg' alt='Illustration of candles')
+    img(src='/images/banner.jpeg', alt='Lumiere Candle Collection')
+
   section.collection
     h2 Shop by Category
-    .product-grid
-      each category in ['Scented Candles', 'Decorative Candles', 'Gift Sets']
-        a.product(href='/shop.html')
-          img(src='/images/candle.svg' alt=category)
-          h3= category
-  section.collection
+    .category-grid
+      a.category-card(href='/shop.html')
+        img(src='/images/scented.jpeg', alt='Scented Candles')
+        h3 Scented Candles
+
+      a.category-card(href='/shop.html')
+        img(src='/images/decorative.jpeg', alt='Decorative Candles')
+        h3 Decorative Candles
+
+      a.category-card(href='/shop.html')
+        img(src='/images/gift-set.jpeg', alt='Gift Sets')
+        h3 Gift Sets
+
+  section.collection.best-sellers
     h2 Best Sellers
-    .product-grid
-      each product in [{name:'Vanilla Bliss',price:'$24.00',slug:'vanilla-bliss'},{name:'Warm Sandalwood',price:'$28.00',slug:'warm-sandalwood'},{name:'Lavender Dream',price:'$22.00',slug:'lavender-dream'}]
-        a.product(href='/products/'+product.slug+'.html')
-          img(src='/images/candle.svg' alt=product.name)
-          h3= product.name
-          p= product.price
+    .best-seller-grid
+      each product in products.slice(0, 4)
+        .best-seller-card
+          a(href='/products/' + product.id + '.html')
+            img(src='/images/candles/' + product.image, alt=product.name)
+            h3= product.name
+            p= '$' + product.price.toFixed(2)
     a.button(href='/shop.html') View All

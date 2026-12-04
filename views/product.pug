@@ -1,0 +1,44 @@
+extends layout
+
+block content
+  .product-breadcrumb
+    a(href='/index.html') Home
+    span  / 
+    a(href='/shop.html') Shop All
+
+  .product-detail
+    .product-picture
+      img(src='/images/candles/' + product.image, alt=product.name)
+
+    .product-information
+      p= product.category
+      h1= product.name
+      h2= '$' + product.price.toFixed(2)
+      p= product.description
+
+      hr
+
+      p
+        strong Size: 
+        span= product.size
+
+      p
+        strong Material: 
+        span= product.material
+
+      .product-quantity
+        label(for='quantity') Quantity:
+        input#quantity(type='number' value='1' min='1')
+
+      a.product-button(href='/cart.html') Add to Cart
+
+  .related-products
+    h2 You May Also Like
+
+    .shop-grid
+      each item in related
+        .shop-card
+          a(href='/products/' + item.id + '.html')
+            img(src='/images/candles/' + item.image, alt=item.name)
+            h3= item.name
+            p= '$' + item.price.toFixed(2)

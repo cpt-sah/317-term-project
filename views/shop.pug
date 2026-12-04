@@ -1,0 +1,15 @@
+extends layout
+
+block content
+  .shop-heading
+    h1 Shop All
+    p Discover our collection of scented and decorative candles.
+
+  .shop-grid
+    each product in products
+      .shop-card
+        a(href='/products/' + product.id + '.html')
+          img(src='/images/candles/' + product.image, alt=product.name)
+          h3= product.name
+          p= product.category
+          p.product-price= '$' + product.price.toFixed(2)
