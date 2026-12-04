@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lumière offers scented candles, decorative candles, and candle gift sets.">
+  <title>Home | Lumière</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="announcement">Light your moments. Discover the Lumière collection.</div>
+  <div class="header-container">
+    <div class="top-bar">
+      <a href="index.html" class="logo" aria-label="Lumière homepage">Lumière</a>
+      <div class="account-links">
+        <a href="profile.html">My Profile</a>
+        <a href="login.html">Log In</a>
+        <a href="cart.html">Cart</a>
+      </div>
+    </div>
+    <nav class="primary-nav" aria-label="Main navigation">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="shop.html">Shop All</a>
+      <a href="shop.html#scented">Scented Candles</a>
+      <a href="shop.html#decorative">Decorative Candles</a>
+      <a href="shop.html#gifts">Gift Sets</a>
+      <a href="about.html">About Us</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+    <!-- Search submits to Shop All for now; filtering needs JavaScript or a server later. -->
+    <form class="search" action="shop.html" method="get" role="search">
+      <input type="search" name="q" placeholder="Search candles, scents, and gifts..." aria-label="Search candles">
+      <button type="submit">Search</button>
+    </form>
+  </div>
+</header>
+<main id="main-content">
+  <!-- Hero banner matches your storefront sketch -->
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">THE LUMIÈRE COLLECTION</p>
+      <h1>A little light, a little luxury.</h1>
+      <p>Discover candles for every mood and every moment.</p>
+      <a class="button" href="shop.html">Start Shopping</a>
+    </div>
+    <img src="images/banner.svg" alt="Illustration of a Lumière candle">
+  </section>
+
+  <!-- Three product categories -->
+  <section class="collection" aria-labelledby="categories-title">
+    <div class="section-head">
+      <p class="eyebrow">EXPLORE THE COLLECTION</p>
+      <h2 id="categories-title">Shop by Category</h2>
+      <p>Find your next favorite scent, decorative piece, or gift.</p>
+    </div>
+    <div class="category-grid">
+<a class="category-card" href="shop.html#scented">
+  <img src="images/products/vanilla-bliss.svg" alt="Scented Candles category">
+  <h3>Scented Candles</h3>
+  <span>Explore scents ↗</span>
+</a>
+<a class="category-card" href="shop.html#decorative">
+  <img src="images/products/ribbed-pillar.svg" alt="Decorative Candles category">
+  <h3>Decorative Candles</h3>
+  <span>Explore shapes ↗</span>
+</a>
+<a class="category-card" href="shop.html#gifts">
+  <img src="images/products/the-cozy-duo.svg" alt="Gift Sets category">
+  <h3>Gift Sets</h3>
+  <span>Shop gifts ↗</span>
+</a>
+    </div>
+  </section>
+
+  <!-- Featured product cards -->
+  <section class="collection" aria-labelledby="bestsellers-title">
+    <div class="section-head">
+      <p class="eyebrow">CUSTOMER FAVORITES</p>
+      <h2 id="bestsellers-title">Best Sellers</h2>
+      <p>A few favorites from our candle collection.</p>
+    </div>
+    <div class="product-grid">
+<a class="product-card" href="products/vanilla-bliss.html">
+  <img src="images/products/vanilla-bliss.svg" alt="Vanilla Bliss candle" loading="lazy">
+  <div class="product-card-body">
+    <p class="card-category">Scented Candles</p>
+    <h3>Vanilla Bliss</h3>
+    <p class="product-price">$24.00</p>
+    <span class="text-link">View Details ↗</span>
+  </div>
+</a>
+<a class="product-card" href="products/warm-sandalwood.html">
+  <img src="images/products/warm-sandalwood.svg" alt="Warm Sandalwood candle" loading="lazy">
+  <div class="product-card-body">
+    <p class="card-category">Scented Candles</p>
+    <h3>Warm Sandalwood</h3>
+    <p class="product-price">$28.00</p>
+    <span class="text-link">View Details ↗</span>
+  </div>
+</a>
+<a class="product-card" href="products/lavender-dream.html">
+  <img src="images/products/lavender-dream.svg" alt="Lavender Dream candle" loading="lazy">
+  <div class="product-card-body">
+    <p class="card-category">Scented Candles</p>
+    <h3>Lavender Dream</h3>
+    <p class="product-price">$22.00</p>
+    <span class="text-link">View Details ↗</span>
+  </div>
+</a>
+    </div>
+    <a class="button secondary-button" href="shop.html">View All 20 Products</a>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <h2>Lumière</h2>
+      <p class="tagline">A little light, a little luxury.</p>
+      <p>Thoughtfully designed candles for everyday rituals and special moments.</p>
+    </div>
+    <div>
+      <h3>Quick Links</h3>
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop All</a>
+      <a href="about.html">About Us</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+    <div>
+      <h3>My Account</h3>
+      <a href="login.html">Log In</a>
+      <a href="profile.html">Profile</a>
+      <a href="cart.html">Cart</a>
+    </div>
+    <div>
+      <h3>Contact Us</h3>
+      <p>Email: hello@lumiere.example</p>
+      <p>Student website prototype</p>
+    </div>
+  </div>
+  <p class="copyright">© 2026 Lumière. Educational mock storefront.</p>
+</footer>
+</body>
+</html>
