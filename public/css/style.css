@@ -278,3 +278,50 @@ footer a {
 .login-container a {
     font-size: 14px;
 }
+
+
+/* FAQ Page */
+
+.faq-page {
+    padding: 60px 20px;
+}
+
+.faq-container {
+    max-width: 750px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.faq-container h1 {
+    margin-bottom: 10px;
+}
+
+.faq-item {
+    background-color: #f4ede3;
+    border: 1px solid #d5c7b8;
+    border-radius: 6px;
+    margin: 15px 0;
+    padding: 20px;
+    text-align: left;
+}
+
+.faq-item summary {
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.faq-item p {
+    margin-top: 15px;
+    line-height: 1.6;
+}
+
+.faq-item:hover {
+    background-color: #eee4d7;
+}
+
+.faq-container .button {
+    display: inline-block;
+    margin-top: 25px;
+}
+
