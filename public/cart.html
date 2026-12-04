@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | Lumière</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="top-bar">
+            <a class="logo" href="index.html">Lumière</a>
+
+            <div class="account-links">
+                <a href="login.html">Account</a>
+                <a href="cart.html">Cart (2)</a>
+            </div>
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop All</a>
+            <a href="about.html">About Us</a>
+            <a href="faq.html">FAQ</a>
+        </nav>
+
+        <form class="search" action="search.html">
+            <input type="search" name="q"
+                   placeholder="Search candles...">
+            <button type="submit">Search</button>
+        </form>
+    </header>
+
+    <main>
+        <h1 class="cart-title">Your Shopping Cart</h1>
+
+        <div class="cart-container">
+
+            <div class="cart-items">
+
+                <div class="cart-item">
+                    <img src="images/candle.svg" alt="Vanilla Bliss">
+
+                    <div class="cart-info">
+                        <h3>Vanilla Bliss</h3>
+                        <p>Scented Candle</p>
+                        <p>$24.00</p>
+
+                        <label for="quantity1">Quantity:</label>
+                        <input type="number" id="quantity1"
+                               value="1" min="1">
+                    </div>
+
+                    <div class="item-price">
+                        <p>$24.00</p>
+                    </div>
+                </div>
+
+                <div class="cart-item">
+                    <img src="images/candle.svg" alt="Warm Sandalwood">
+
+                    <div class="cart-info">
+                        <h3>Warm Sandalwood</h3>
+                        <p>Scented Candle</p>
+                        <p>$28.00</p>
+
+                        <label for="quantity2">Quantity:</label>
+                        <input type="number" id="quantity2"
+                               value="1" min="1">
+                    </div>
+
+                    <div class="item-price">
+                        <p>$28.00</p>
+                    </div>
+                </div>
+
+                <a class="continue-shopping" href="shop.html">
+                    &larr; Continue Shopping
+                </a>
+
+            </div>
+
+            <div class="order-summary">
+
+                <h2>Order Summary</h2>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span>$52.00</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span>$5.00</span>
+                </div>
+
+                <hr>
+
+                <div class="summary-row total">
+                    <span>Total</span>
+                    <span>$57.00</span>
+                </div>
+
+                <a class="button checkout-button" href="checkout.html">
+                    Proceed to Checkout
+                </a>
+
+                <p class="checkout-note">
+                    Taxes calculated at checkout.
+                </p>
+
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h2>Lumière</h2>
+                <p>Light your moments.</p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop All</a>
+                <a href="about.html">About Us</a>
+                <a href="faq.html">FAQ</a>
+                <a href="login.html">My Account</a>
+            </div>
+
+            <div>
+                <h3>Contact Us</h3>
+                <p>Email: hello@example.com</p>
+                <p>Instagram | Facebook</p>
+            </div>
+        </div>
+
+        <p class="copyright">© 2026 Lumière</p>
+    </footer>
+
+</body>
+</html>
