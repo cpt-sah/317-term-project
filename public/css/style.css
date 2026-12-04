@@ -223,3 +223,58 @@ footer a {
 .profile-section p {
     margin: 10px 0;
 }
+
+
+/* Login Page */
+
+.login-page {
+    min-height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 420px;
+    padding: 40px;
+    box-sizing: border-box;
+    background-color: #f4ede3;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.login-container h1 {
+    margin-bottom: 20px;
+}
+
+.login-container h2 {
+    margin-bottom: 10px;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.login-form input {
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+    border: 1px solid #d5c7b8;
+    border-radius: 4px;
+}
+
+.login-form button {
+    width: 100%;
+    margin-top: 15px;
+    cursor: pointer;
+}
+
+.login-container a {
+    font-size: 14px;
+}
