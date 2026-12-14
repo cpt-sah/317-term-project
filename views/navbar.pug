@@ -10,6 +10,6 @@ header
     a(href='/shop.html') Shop All
     a(href='/about.html') About Us
     a(href='/faq.html') FAQ
-  form.search(action='/search.html' method='get')
-    input(type='search' name='q' placeholder='Search candles...' aria-label='Search candles')
-    button(type='submit') Search
+form.search(action='/shop' method='GET')
+  input(type='search' name='q' placeholder='Search candles...')
+  button(type='submit') Search

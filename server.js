@@ -14,7 +14,18 @@ app.get('/', (req, res) => {
 
 // Shop page
 app.get('/shop', (req, res) => {
-    res.render('shop', { products });
+    const query = (req.query.q || '').toLowerCase().trim();
+
+    const filteredProducts = products.filter(product =>
+        product.name.toLowerCase().includes(query) ||
+        product.category.toLowerCase().includes(query) ||
+        product.description.toLowerCase().includes(query)
+    );
+
+    res.render('shop', {
+        products: filteredProducts,
+        query: query
+    });
 });
 
 // Individual product pages
