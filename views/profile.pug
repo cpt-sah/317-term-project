@@ -1,0 +1,16 @@
+extends layout
+
+block content
+  section.collection
+    .profile-avatar= user.name.charAt(0).toUpperCase()
+    h1 My Profile
+    p Welcome, #{user.name}!
+    section.profile-section
+      h2 Personal Information
+      p Name: #{user.name}
+      p Email: #{user.email}
+      p Member Since: #{user.created_at}
+    a.button(href='/cart.html') View My Cart
+    form(action='/logout' method='POST')
+      input(type='hidden' name='_csrf' value=csrfToken)
+      button(type='submit') Log Out

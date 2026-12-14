@@ -1,0 +1,19 @@
+extends layout
+
+block content
+  .login-page
+    .login-container
+      h1 Lumière
+      h2 Create Account
+      if error
+        p(role='alert')= error
+      form.login-form(action='/register' method='POST')
+        input(type='hidden' name='_csrf' value=csrfToken)
+        label(for='name') Full Name
+        input#name(type='text' name='name' autocomplete='name' maxlength='100' required)
+        label(for='email') Email Address
+        input#email(type='email' name='email' autocomplete='email' required)
+        label(for='password') Password (at least 12 characters)
+        input#password(type='password' name='password' autocomplete='new-password' minlength='12' required)
+        button(type='submit') Register
+      a(href='/login.html') Already have an account? Sign In

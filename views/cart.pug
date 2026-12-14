@@ -1,0 +1,40 @@
+extends layout
+
+block content
+  h1.cart-title Your Shopping Cart
+  if !items.length
+    p Your shopping cart is empty.
+    a.button(href='/shop') Start Shopping
+  else
+    .cart-container
+      .cart-items
+        each item in items
+          .cart-item
+            a(href='/products/' + item.id + '.html')
+              img(src='/images/candles/' + item.image, alt=item.name)
+            .cart-info
+              h3= item.name
+              p= item.category
+              p= '$' + (item.price_cents / 100).toFixed(2)
+              form(action='/cart/update' method='POST')
+                input(type='hidden' name='_csrf' value=csrfToken)
+                input(type='hidden' name='cartId' value=item.cart_id)
+                label(for='quantity-' + item.cart_id) Quantity:
+                input(id='quantity-' + item.cart_id type='number' name='quantity' value=item.quantity min='1' max='99' required)
+                button(type='submit') Update
+              form(action='/cart/remove' method='POST')
+                input(type='hidden' name='_csrf' value=csrfToken)
+                input(type='hidden' name='cartId' value=item.cart_id)
+                button(type='submit') Remove
+            p.item-price= '$' + (item.price_cents * item.quantity / 100).toFixed(2)
+        a.continue-shopping(href='/shop') Continue Shopping
+      .order-summary
+        h2 Order Summary
+        .summary-row
+          span Subtotal
+          span= '$' + (subtotal / 100).toFixed(2)
+        hr
+        p.checkout-note Tax, shipping and checkout are not implemented yet.
+        form(action='/cart/clear' method='POST')
+          input(type='hidden' name='_csrf' value=csrfToken)
+          button(type='submit') Clear Cart
