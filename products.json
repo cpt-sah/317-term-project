@@ -10,6 +10,16 @@
         "material": "Soy wax"
     },
     {
+        "id": "warm-sandalwood",
+        "name": "Warm Sandalwood",
+        "category": "Scented Candle",
+        "price": 28,
+        "image": "warm-sandalwood.jpeg",
+        "description": "A warm and woody fragrance that creates a peaceful atmosphere.",
+        "size": "8 oz",
+        "material": "Soy wax"
+    },
+    {
         "id": "lavender-dream",
         "name": "Lavender Dream",
         "category": "Scented Candle",
@@ -20,22 +30,42 @@
         "material": "Soy wax"
     },
     {
-        "id": "warm-sandalwood",
-        "name": "Warm Sandalwood",
+        "id": "citrus-sunrise",
+        "name": "Citrus Sunrise",
         "category": "Scented Candle",
-        "price": 28,
-        "image": "warm-sandalwood.jpeg",
-        "description": "A rich woody fragrance with warm and earthy notes.",
-        "size": "10 oz",
+        "price": 23,
+        "image": "citrus-sunrise.jpeg",
+        "description": "A bright citrus fragrance to bring freshness and energy to your day.",
+        "size": "8 oz",
         "material": "Soy wax"
     },
     {
-        "id": "amber-glow",
-        "name": "Amber Glow",
+        "id": "ocean-breeze",
+        "name": "Ocean Breeze",
         "category": "Scented Candle",
         "price": 26,
-        "image": "amber-glow.jpeg",
-        "description": "A comforting blend of golden amber and soft musk.",
+        "image": "ocean-breeze.jpeg",
+        "description": "A refreshing fragrance inspired by the ocean and coastal air.",
+        "size": "8 oz",
+        "material": "Soy wax"
+    },
+    {
+        "id": "midnight-jasmine",
+        "name": "Midnight Jasmine",
+        "category": "Scented Candle",
+        "price": 27,
+        "image": "midnight-jasmine.jpeg",
+        "description": "A delicate jasmine fragrance perfect for quiet evenings.",
+        "size": "8 oz",
+        "material": "Soy wax"
+    },
+    {
+        "id": "cedar-retreat",
+        "name": "Cedar Retreat",
+        "category": "Scented Candle",
+        "price": 29,
+        "image": "cedar-retreat.jpeg",
+        "description": "A natural woody fragrance inspired by peaceful forests.",
         "size": "10 oz",
         "material": "Soy wax"
     },
@@ -43,60 +73,130 @@
         "id": "rose-garden",
         "name": "Rose Garden",
         "category": "Scented Candle",
-        "price": 24,
+        "price": 25,
         "image": "rose-garden.jpeg",
         "description": "A fresh and romantic fragrance inspired by blooming roses.",
         "size": "8 oz",
         "material": "Soy wax"
     },
     {
-        "id": "bubble",
-        "name": "Bubble",
-        "category": "Decorative Candle",
-        "price": 16,
-        "image": "bubble.jpeg",
-        "description": "A playful geometric candle for a modern minimalist home.",
-        "size": "3 x 3 inches",
+        "id": "fresh-linen",
+        "name": "Fresh Linen",
+        "category": "Scented Candle",
+        "price": 23,
+        "image": "fresh-linen.jpeg",
+        "description": "A clean and light fragrance inspired by freshly washed linen.",
+        "size": "8 oz",
         "material": "Soy wax"
     },
     {
-        "id": "spiral",
-        "name": "Spiral",
-        "category": "Decorative Candle",
-        "price": 18,
-        "image": "spiral.jpeg",
-        "description": "An elegant spiral-shaped candle with a sculptural design.",
-        "size": "5 inches tall",
-        "material": "Soy wax"
-    },
-    {
-        "id": "rose",
-        "name": "Rose",
-        "category": "Decorative Candle",
-        "price": 15,
-        "image": "rose.jpeg",
-        "description": "A delicate flower-shaped candle inspired by nature.",
-        "size": "3 inches wide",
-        "material": "Soy wax"
-    },
-    {
-        "id": "cloud",
-        "name": "Cloud",
-        "category": "Decorative Candle",
-        "price": 16,
-        "image": "cloud.jpeg",
-        "description": "A soft cloud-shaped candle that adds charm to any room.",
-        "size": "4 inches wide",
+        "id": "spiced-amber",
+        "name": "Spiced Amber",
+        "category": "Scented Candle",
+        "price": 30,
+        "image": "spiced-amber.jpeg",
+        "description": "A comforting blend of warm amber and gentle spices.",
+        "size": "10 oz",
         "material": "Soy wax"
     },
     {
         "id": "ribbed-pillar",
         "name": "Ribbed Pillar",
         "category": "Decorative Candle",
-        "price": 20,
+        "price": 19,
         "image": "ribbed-pillar.jpeg",
-        "description": "A timeless pillar candle with an elegant textured design.",
+        "description": "A timeless pillar candle with an elegant ribbed design.",
         "size": "6 inches tall",
+        "material": "Soy wax"
+    },
+    {
+        "id": "twist-taper-pair",
+        "name": "Twist Taper Pair",
+        "category": "Decorative Candle",
+        "price": 18,
+        "image": "twist-taper-pair.jpeg",
+        "description": "A pair of elegant twisted candles for dining tables and special occasions.",
+        "size": "8 inches tall",
+        "material": "Soy wax"
+    },
+    {
+        "id": "arch-candle",
+        "name": "Arch Candle",
+        "category": "Decorative Candle",
+        "price": 21,
+        "image": "arch-candle.jpeg",
+        "description": "A modern arch-shaped candle that adds a minimalist touch to your home.",
+        "size": "4 inches tall",
+        "material": "Soy wax"
+    },
+    {
+        "id": "bubble-cube",
+        "name": "Bubble Cube",
+        "category": "Decorative Candle",
+        "price": 16,
+        "image": "bubble-cube.jpeg",
+        "description": "A playful geometric candle with a modern bubble design.",
+        "size": "3 inches wide",
+        "material": "Soy wax"
+    },
+    {
+        "id": "fluted-column",
+        "name": "Fluted Column",
+        "category": "Decorative Candle",
+        "price": 22,
+        "image": "fluted-column.jpeg",
+        "description": "An elegant column-shaped candle with a textured finish.",
+        "size": "6 inches tall",
+        "material": "Soy wax"
+    },
+    {
+        "id": "the-cozy-duo",
+        "name": "The Cozy Duo",
+        "category": "Gift Set",
+        "price": 44,
+        "image": "the-cozy-duo.jpeg",
+        "description": "A beautiful pair of candles for cozy moments at home.",
+        "size": "2 candles",
+        "material": "Soy wax"
+    },
+    {
+        "id": "calm-evenings-set",
+        "name": "Calm Evenings Set",
+        "category": "Gift Set",
+        "price": 42,
+        "image": "calm-evenings-set.jpeg",
+        "description": "A relaxing candle collection designed for peaceful evenings.",
+        "size": "2 candles",
+        "material": "Soy wax"
+    },
+    {
+        "id": "discovery-trio",
+        "name": "Discovery Trio",
+        "category": "Gift Set",
+        "price": 54,
+        "image": "discovery-trio.jpeg",
+        "description": "Discover three beautiful fragrances in one candle collection.",
+        "size": "3 candles",
+        "material": "Soy wax"
+    },
+    {
+        "id": "celebration-box",
+        "name": "Celebration Box",
+        "category": "Gift Set",
+        "price": 58,
+        "image": "celebration-box.jpeg",
+        "description": "A beautifully packaged candle gift set for birthdays and special occasions.",
+        "size": "Gift box",
+        "material": "Soy wax"
+    },
+    {
+        "id": "self-care-bundle",
+        "name": "Self-Care Bundle",
+        "category": "Gift Set",
+        "price": 49,
+        "image": "self-care-bundle.jpeg",
+        "description": "A thoughtful candle collection for relaxation and everyday self-care.",
+        "size": "Gift bundle",
         "material": "Soy wax"
     }
 ]
