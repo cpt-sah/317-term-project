@@ -7,6 +7,188 @@ const app = express();
 app.set('view engine', 'pug');
 app.set('views', path.join(__dirname, 'views'));
 
+require('dotenv').config({ quiet: true });
+const fs = require('node:fs');
+const crypto = require('node:crypto');
+const bcrypt = require('bcryptjs');
+const session = require('express-session');
+const { rateLimit } = require('express-rate-limit');
+const { DatabaseSync } = require('node:sqlite');
+
+if (!process.env.SESSION_SECRET || process.env.SESSION_SECRET.length < 32) {
+    throw new Error('Set a SESSION_SECRET of at least 32 characters in .env');
+}
+
+fs.mkdirSync(path.join(__dirname, 'data'), { recursive: true });
+const db = new DatabaseSync(path.join(__dirname, 'data', 'accounts.sqlite'));
+db.exec(`
+    PRAGMA foreign_keys = ON;
+    CREATE TABLE IF NOT EXISTS users (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        email TEXT NOT NULL UNIQUE,
+        password_hash TEXT NOT NULL,
+        created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    );
+    CREATE TABLE IF NOT EXISTS cart_items (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        product_id TEXT NOT NULL,
+        quantity INTEGER NOT NULL CHECK(quantity BETWEEN 1 AND 99),
+        UNIQUE(user_id, product_id)
+    );
+`);
+
+// Read HTML forms and remember the signed-in account.
+app.use(express.urlencoded({ extended: false, limit: '16kb' }));
+app.use(session({
+    name: 'lumiere.sid',
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: { httpOnly: true, sameSite: 'lax', secure: false,
+        maxAge: 24 * 60 * 60 * 1000 }
+}));
+
+// Protect POST forms and expose login information to Pug.
+app.use((req, res, next) => {
+    if (!req.session.csrfToken) {
+        req.session.csrfToken = crypto.randomBytes(32).toString('hex');
+    }
+    res.locals.csrfToken = req.session.csrfToken;
+    res.locals.loggedIn = Boolean(req.session.userId);
+    res.set('Cache-Control', 'no-store');
+    if (req.method === 'POST' && req.body?._csrf !== req.session.csrfToken) {
+        return res.status(403).send('Invalid form token. Refresh the page and try again.');
+    }
+    next();
+});
+
+function requireLogin(req, res, next) {
+    if (!req.session.userId || !db.prepare('SELECT id FROM users WHERE id = ?').get(req.session.userId)) {
+        delete req.session.userId;
+        return res.redirect('/login.html');
+    }
+    next();
+}
+
+const authLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 20 });
+
+// Registration
+app.get('/register.html', (req, res) => res.render('register', { error: null }));
+app.post('/register', authLimiter, async (req, res) => {
+    const { name, email, password } = req.body || {};
+    if (typeof name !== 'string' || typeof email !== 'string' ||
+        typeof password !== 'string' || !name.trim() || name.length > 100 ||
+        email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ||
+        password.length < 12 || Buffer.byteLength(password, 'utf8') > 72) {
+        return res.status(400).render('register', { error: 'Enter valid details and a password of at least 12 characters (maximum 72 bytes).' });
+    }
+    const hash = await bcrypt.hash(password, 12);
+    const result = db.prepare(`INSERT INTO users(name, email, password_hash)
+        VALUES (?, ?, ?) ON CONFLICT(email) DO NOTHING`)
+        .run(name.trim(), email.trim().toLowerCase(), hash);
+    if (!result.changes) return res.status(409).render('register', { error: 'Unable to register with that email.' });
+    res.redirect('/login.html');
+});
+
+// Login and logout
+app.get('/login.html', (req, res) => {
+    if (req.session.userId) return res.redirect('/profile.html');
+    res.render('login', { error: null });
+});
+app.post('/login', authLimiter, async (req, res, next) => {
+    const { email, password } = req.body || {};
+    if (typeof email !== 'string' || typeof password !== 'string' ||
+        email.length > 254 || Buffer.byteLength(password, 'utf8') > 72) {
+        return res.status(400).render('login', { error: 'Invalid login details.' });
+    }
+    const user = db.prepare('SELECT * FROM users WHERE email = ?').get(email.trim().toLowerCase());
+    if (!user || !(await bcrypt.compare(password, user.password_hash))) {
+        return res.status(401).render('login', { error: 'Incorrect email or password.' });
+    }
+    req.session.regenerate(err => {
+        if (err) return next(err);
+        req.session.userId = user.id;
+        req.session.save(err => {
+            if (err) return next(err);
+            res.redirect('/profile.html');
+        });
+    });
+});
+app.post('/logout', requireLogin, (req, res, next) => {
+    req.session.destroy(err => {
+        if (err) return next(err);
+        res.clearCookie('lumiere.sid', { path: '/' });
+        res.redirect('/login.html');
+    });
+});
+
+// Profile
+app.get('/profile.html', requireLogin, (req, res) => {
+    const user = db.prepare('SELECT id, name, email, created_at FROM users WHERE id = ?').get(req.session.userId);
+    res.render('profile', { user });
+});
+
+// Read a customer's saved cart and look up current prices in products.json.
+app.get('/cart.html', requireLogin, (req, res) => {
+    const saved = db.prepare('SELECT * FROM cart_items WHERE user_id = ? ORDER BY id').all(req.session.userId);
+    const items = saved.map(row => {
+        const product = products.find(p => String(p.id) === row.product_id);
+        return product ? { ...product, cart_id: row.id, quantity: row.quantity,
+            price_cents: Math.round(product.price * 100) } : null;
+    }).filter(Boolean);
+    const subtotal = items.reduce((sum, item) => sum + item.price_cents * item.quantity, 0);
+    res.render('cart', { items, subtotal });
+});
+
+function validQuantity(q) { return Number.isInteger(q) && q >= 1 && q <= 99; }
+function validCartId(id) { return Number.isSafeInteger(id) && id > 0; }
+
+app.post('/cart/add', requireLogin, (req, res) => {
+    const productId = req.body?.productSlug;
+    const quantity = Number(req.body?.quantity);
+    if (typeof productId !== 'string' || !products.some(p => String(p.id) === productId)) {
+        return res.status(404).send('Product not found');
+    }
+    if (!validQuantity(quantity)) return res.status(400).send('Invalid quantity');
+    const existing = db.prepare('SELECT quantity FROM cart_items WHERE user_id = ? AND product_id = ?')
+        .get(req.session.userId, productId);
+    const total = (existing?.quantity || 0) + quantity;
+    if (total > 99) return res.status(400).send('Quantity limit exceeded');
+    db.prepare(`INSERT INTO cart_items(user_id, product_id, quantity) VALUES (?, ?, ?)
+        ON CONFLICT(user_id, product_id) DO UPDATE SET quantity = excluded.quantity`)
+        .run(req.session.userId, productId, total);
+    res.redirect('/cart.html');
+});
+
+app.post('/cart/update', requireLogin, (req, res) => {
+    const id = Number(req.body?.cartId);
+    const quantity = Number(req.body?.quantity);
+    if (!validCartId(id) || !validQuantity(quantity)) return res.status(400).send('Invalid cart item or quantity');
+    db.prepare('UPDATE cart_items SET quantity = ? WHERE id = ? AND user_id = ?')
+        .run(quantity, id, req.session.userId);
+    res.redirect('/cart.html');
+});
+
+app.post('/cart/remove', requireLogin, (req, res) => {
+    const id = Number(req.body?.cartId);
+    if (!validCartId(id)) return res.status(400).send('Invalid cart item');
+    db.prepare('DELETE FROM cart_items WHERE id = ? AND user_id = ?').run(id, req.session.userId);
+    res.redirect('/cart.html');
+});
+app.post('/cart/clear', requireLogin, (req, res) => {
+    db.prepare('DELETE FROM cart_items WHERE user_id = ?').run(req.session.userId);
+    res.redirect('/cart.html');
+});
+
+// Keep existing .html links working with the dynamic routes, before static files.
+app.get('/index.html', (req, res) => res.redirect('/'));
+app.get(['/shop.html', '/search.html'], (req, res) => {
+    const q = typeof req.query.q === 'string' ? req.query.q : '';
+    res.redirect('/shop' + (q ? '?q=' + encodeURIComponent(q) : ''));
+});
+
 // Homepage
 app.get('/', (req, res) => {
     res.render('index', { products });
