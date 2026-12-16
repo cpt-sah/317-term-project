@@ -56,6 +56,9 @@ app.use((req, res, next) => {
         req.session.csrfToken = crypto.randomBytes(32).toString('hex');
     }
     res.locals.csrfToken = req.session.csrfToken;
+    res.locals.cartCount = req.session.userId ? db.prepare(
+        'SELECT COALESCE(SUM(quantity),0) AS count FROM cart_items WHERE user_id=?'
+    ).get(req.session.userId).count : 0;
     res.locals.loggedIn = Boolean(req.session.userId);
     res.set('Cache-Control', 'no-store');
     if (req.method === 'POST' && req.body?._csrf !== req.session.csrfToken) {
@@ -131,15 +134,104 @@ app.get('/profile.html', requireLogin, (req, res) => {
 });
 
 // Read a customer's saved cart and look up current prices in products.json.
-app.get('/cart.html', requireLogin, (req, res) => {
-    const saved = db.prepare('SELECT * FROM cart_items WHERE user_id = ? ORDER BY id').all(req.session.userId);
+function readCart(uid) {
+    const saved = db.prepare('SELECT * FROM cart_items WHERE user_id = ? ORDER BY id').all(uid);
     const items = saved.map(row => {
         const product = products.find(p => String(p.id) === row.product_id);
         return product ? { ...product, cart_id: row.id, quantity: row.quantity,
             price_cents: Math.round(product.price * 100) } : null;
     }).filter(Boolean);
     const subtotal = items.reduce((sum, item) => sum + item.price_cents * item.quantity, 0);
-    res.render('cart', { items, subtotal });
+    return { items, subtotal };
+}
+
+app.get('/cart.html', requireLogin, (req, res) => {
+    res.render('cart', readCart(req.session.userId));
+});
+
+// Orders keep the price and product name at the time of purchase.
+db.exec(`
+    CREATE TABLE IF NOT EXISTS orders (
+        id INTEGER PRIMARY KEY,
+        user_id INTEGER NOT NULL REFERENCES users(id),
+        total_cents INTEGER NOT NULL,
+        checkout_key TEXT NOT NULL UNIQUE,
+        status TEXT NOT NULL DEFAULT 'Mock approved',
+        created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    );
+    CREATE TABLE IF NOT EXISTS order_items (
+        order_id INTEGER NOT NULL REFERENCES orders(id),
+        product_id TEXT NOT NULL,
+        name TEXT NOT NULL,
+        quantity INTEGER NOT NULL,
+        price_cents INTEGER NOT NULL,
+        PRIMARY KEY (order_id, product_id)
+    );
+`);
+
+app.locals.money = cents => '$' + (cents / 100).toFixed(2);
+app.get('/about.html', (req, res) => res.render('about'));
+app.get('/faq.html', (req, res) => res.render('faq'));
+
+function cartStamp(cart) {
+    return crypto.createHash('sha256').update(JSON.stringify(cart)).digest('hex');
+}
+
+app.get('/checkout.html', requireLogin, (req, res) => {
+    const cart = readCart(req.session.userId);
+    if (!cart.items.length) return res.redirect('/cart.html');
+    const key = crypto.randomUUID();
+    req.session.checkout = { key, stamp: cartStamp(cart) };
+    res.render('checkout', { ...cart, key, error: null });
+});
+
+app.post('/checkout', requireLogin, (req, res) => {
+    const uid = req.session.userId;
+    const { key, payment } = req.body;
+    if (typeof key !== 'string') return res.sendStatus(400);
+    const previous = db.prepare('SELECT id FROM orders WHERE user_id=? AND checkout_key=?').get(uid,key);
+    if (previous) return res.redirect(303, '/orders/' + previous.id);
+    const checkout = req.session.checkout;
+    if (!checkout || key !== checkout.key) return res.redirect(303, '/cart.html');
+    const cart = readCart(uid);
+    if (!cart.items.length || checkout.stamp !== cartStamp(cart)) {
+        return res.redirect(303, '/cart.html');
+    }
+    if (payment !== 'approved') {
+        return res.status(422).render('checkout', { ...cart, key,
+            error: 'Test payment declined. Your cart is saved. Choose Approved to try again.' });
+    }
+    // All database operations are synchronous on this single Node process.
+    let id;
+    db.exec('BEGIN IMMEDIATE');
+    try {
+        id = db.prepare('INSERT INTO orders(user_id,total_cents,checkout_key) VALUES (?,?,?)')
+            .run(uid, cart.subtotal, key).lastInsertRowid;
+        const add = db.prepare('INSERT INTO order_items(order_id,product_id,name,quantity,price_cents) VALUES (?,?,?,?,?)');
+        for (const item of cart.items) {
+            add.run(id, item.id, item.name, item.quantity, item.price_cents);
+        }
+        db.prepare('DELETE FROM cart_items WHERE user_id=?').run(uid);
+        db.exec('COMMIT');
+    } catch (error) {
+        db.exec('ROLLBACK');
+        throw error;
+    }
+    delete req.session.checkout;
+    res.redirect(303, '/orders/' + id);
+});
+
+app.get('/orders.html', requireLogin, (req, res) => {
+    const orders = db.prepare('SELECT * FROM orders WHERE user_id=? ORDER BY id DESC').all(req.session.userId);
+    res.render('orders', { orders });
+});
+
+app.get('/orders/:id', requireLogin, (req, res) => {
+    const order = db.prepare('SELECT * FROM orders WHERE id=? AND user_id=?')
+        .get(req.params.id, req.session.userId);
+    if (!order) return res.status(404).render('404');
+    const items = db.prepare('SELECT * FROM order_items WHERE order_id=?').all(order.id);
+    res.render('confirmation', { order, items, subtotal: order.total_cents });
 });
 
 function validQuantity(q) { return Number.isInteger(q) && q >= 1 && q <= 99; }
@@ -149,7 +241,7 @@ app.post('/cart/add', requireLogin, (req, res) => {
     const productId = req.body?.productSlug;
     const quantity = Number(req.body?.quantity);
     if (typeof productId !== 'string' || !products.some(p => String(p.id) === productId)) {
-        return res.status(404).send('Product not found');
+        return res.status(404).render('404');
     }
     if (!validQuantity(quantity)) return res.status(400).send('Invalid quantity');
     const existing = db.prepare('SELECT quantity FROM cart_items WHERE user_id = ? AND product_id = ?')
@@ -196,7 +288,7 @@ app.get('/', (req, res) => {
 
 // Shop page
 app.get('/shop', (req, res) => {
-    const query = (req.query.q || '').toLowerCase().trim();
+    const query = typeof req.query.q === 'string' ? req.query.q.toLowerCase().trim() : '';
 
     const filteredProducts = products.filter(product =>
         product.name.toLowerCase().includes(query) ||
@@ -215,7 +307,7 @@ app.get('/products/:id.html', (req, res) => {
     const product = products.find(p => p.id === req.params.id);
 
     if (!product) {
-        return res.status(404).send('Product not found');
+        return res.status(404).render('404');
     }
 
     const related = products.filter(p =>
@@ -228,6 +320,18 @@ app.get('/products/:id.html', (req, res) => {
 
 // Static files
 app.use(express.static(path.join(__dirname, 'public')));
+
+// Existing photos take priority. Use the preview art only when a photo is missing.
+const fallback = path.join(__dirname, 'public', 'fallback');
+for (const p of products) {
+    app.get('/images/candles/' + p.image, (req, res) =>
+        res.sendFile(path.join(fallback, 'candles', p.id + '.svg')));
+}
+for (const name of ['banner','gift-set','decorative','scented']) {
+    app.get('/images/' + name + '.jpeg', (req, res) =>
+        res.sendFile(path.join(fallback, name + '-placeholder.svg')));
+}
+app.use((req, res) => res.status(404).render('404'));
 
 // Start server
 app.listen(3000, () => {

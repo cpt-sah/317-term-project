@@ -4,15 +4,22 @@
   "description": "",
   "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node server.js"
+    "start": "node server.js",
+    "setup": "node -e \"const fs=require('node:fs');if(!fs.existsSync('.env'))fs.writeFileSync('.env','SESSION_SECRET='+require('node:crypto').randomBytes(32).toString('hex')+'\\n',{flag:'wx',mode:384})\""
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
     "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "express-session": "^1.19.0",
     "pug": "^3.0.4"
+  },
+  "engines": {
+    "node": ">=24"
   }
 }

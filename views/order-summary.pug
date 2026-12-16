@@ -1,0 +1,10 @@
+section.order-summary
+  h2 Order summary
+  each item in items
+    .summary-row
+      span #{item.name} × #{item.quantity}
+      span= money(item.quantity * item.price_cents)
+  hr
+  .summary-row.total
+    span Total
+    span= money(subtotal)

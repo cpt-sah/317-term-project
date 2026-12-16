@@ -1,7 +1,10 @@
-
 node_modules/
-*:Zone.Identifier
-
-node_modules/
+.env
+.env.*
+!.env.example
+data/
+*.sqlite*
+*.db
 *:Zone.Identifier
 teammate-style.css
+.DS_Store

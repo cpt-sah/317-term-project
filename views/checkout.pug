@@ -1,0 +1,24 @@
+extends layout
+
+block content
+  section.purchase
+    a.back(href='/cart.html') ← Back to cart
+    h1 Checkout
+    .purchase-grid
+      include order-summary.pug
+      form.payment(action='/checkout' method='post')
+        input(type='hidden' name='_csrf' value=csrfToken)
+        input(type='hidden' name='key' value=key)
+        h2 Test payment
+        p This is a demo. No charge, tax or shipping applies.
+        if error
+          p(role='alert')= error
+        fieldset
+          legend Choose a payment result
+          label
+            input(type='radio' name='payment' value='approved' required)
+            | Approved
+          label
+            input(type='radio' name='payment' value='declined' required)
+            | Declined
+        button(type='submit') Place demo order · #{money(subtotal)}

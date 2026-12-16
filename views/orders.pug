@@ -1,0 +1,15 @@
+extends layout
+
+block content
+  section.purchase
+    h1 Order history
+    if !orders.length
+      p You haven’t placed any orders yet.
+    each order in orders
+      article.past-order
+        div
+          h2 Order ##{order.id}
+          span #{order.created_at} UTC · #{order.status}
+        strong= money(order.total_cents)
+        a(href='/orders/' + order.id aria-label='View receipt for order ' + order.id) View receipt →
+    a.button(href='/shop') Continue shopping

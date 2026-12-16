@@ -34,7 +34,8 @@ block content
           span Subtotal
           span= '$' + (subtotal / 100).toFixed(2)
         hr
-        p.checkout-note Tax, shipping and checkout are not implemented yet.
+        a.button.checkout-button(href='/checkout.html') Proceed to checkout
+        p.checkout-note Demo purchase · No real charges
         form(action='/cart/clear' method='POST')
           input(type='hidden' name='_csrf' value=csrfToken)
           button(type='submit') Clear Cart
