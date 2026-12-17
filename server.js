@@ -199,7 +199,7 @@ app.post('/checkout', requireLogin, (req, res) => {
     }
     if (payment !== 'approved') {
         return res.status(422).render('checkout', { ...cart, key,
-            error: 'Test payment declined. Your cart is saved. Choose Approved to try again.' });
+            error: 'Card declined. Your cart is saved. Try the sample card shown below.' });
     }
     // All database operations are synchronous on this single Node process.
     let id;
@@ -251,7 +251,13 @@ app.post('/cart/add', requireLogin, (req, res) => {
     db.prepare(`INSERT INTO cart_items(user_id, product_id, quantity) VALUES (?, ?, ?)
         ON CONFLICT(user_id, product_id) DO UPDATE SET quantity = excluded.quantity`)
         .run(req.session.userId, productId, total);
-    res.redirect('/cart.html');
+    if (req.get('Accept') === 'application/json') {
+        const row = db.prepare('SELECT SUM(quantity) AS count FROM cart_items WHERE user_id=?')
+            .get(req.session.userId);
+        return res.json({ count: row.count, added: quantity });
+    }
+    // Without JavaScript, return to the product after the POST.
+    res.redirect(303, '/products/' + encodeURIComponent(productId) + '.html?added=' + quantity);
 });
 
 app.post('/cart/update', requireLogin, (req, res) => {
@@ -315,7 +321,8 @@ app.get('/products/:id.html', (req, res) => {
         p.id !== product.id
     ).slice(0, 4);
 
-    res.render('product', { product, related });
+    const added = Number(req.query.added);
+    res.render('product', { product, related, added: validQuantity(added) ? added : 0 });
 });
 
 // Static files

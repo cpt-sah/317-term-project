@@ -1,6 +1,8 @@
 extends layout
 
 block content
+  include quantity.pug
+  script(src='/js/cart-controls.js' defer)
   .product-breadcrumb
     a(href='/index.html') Home
     span  / 
@@ -27,13 +29,16 @@ block content
         span= product.material
 
       if loggedIn
-        form(action='/cart/add' method='POST')
+        form.add-product(action='/cart/add' method='POST')
           input(type='hidden' name='_csrf' value=csrfToken)
           input(type='hidden' name='productSlug' value=product.id)
           .product-quantity
             label(for='quantity') Quantity:
-            input#quantity(type='number' name='quantity' value='1' min='1' max='99' required)
+            +stepper('quantity', 1, product.name)
           button.product-button(type='submit') Add to Cart
+          .add-feedback(role='status' aria-live='polite')
+            span= added ? added + ' added to your cart.' : ''
+            a(href='/cart.html' hidden=!added) View cart
       else
         a.product-button(href='/login.html') Log in to Add to Cart
 

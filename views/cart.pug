@@ -1,6 +1,8 @@
 extends layout
 
 block content
+  include quantity.pug
+  script(src='/js/cart-controls.js' defer)
   h1.cart-title Your Shopping Cart
   if !items.length
     p Your shopping cart is empty.
@@ -20,7 +22,7 @@ block content
                 input(type='hidden' name='_csrf' value=csrfToken)
                 input(type='hidden' name='cartId' value=item.cart_id)
                 label(for='quantity-' + item.cart_id) Quantity:
-                input(id='quantity-' + item.cart_id type='number' name='quantity' value=item.quantity min='1' max='99' required)
+                +stepper('quantity-' + item.cart_id, item.quantity, item.name)
                 button(type='submit') Update
               form(action='/cart/remove' method='POST')
                 input(type='hidden' name='_csrf' value=csrfToken)

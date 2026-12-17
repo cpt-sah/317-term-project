@@ -1,22 +1,74 @@
-header
+mixin mark(symbol)
+  - const paths = {menu:'M2 5h20M2 12h20M2 19h14',close:'M5 5l14 14M19 5L5 19',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',user:'M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-1a7 6 0 0 1 7-6h2a7 6 0 0 1 7 6v1',cart:'M1 3h3l3 13h12l3-10H5M10 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0M19 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0',orders:'M5 3h14v19l-3.5-2-3.5 2-3.5-2L5 22ZM9 8h6M9 13h5',exit:'M10 3H4v18h6M10 12h12m-5-5 5 5-5 5',arrow:'M9 5l7 7-7 7'}
+  svg.nav-icon(viewBox='0 0 24 24' width='22' height='22' stroke='currentColor' stroke-width='1.7' fill='none' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false')
+    path(d=paths[symbol])
+
+mixin signout
+  form(action='/logout' method='post')
+    input(type='hidden' name='_csrf' value=csrfToken)
+    button.text-action(type='submit')
+      +mark('exit')
+      | Log out
+
+- const accountTitle = loggedIn ? 'Profile' : 'Log in'
+- const accountUrl = loggedIn ? '/profile.html' : '/login.html'
+- const pages = [['Home','/'], ['Shop all','/shop'], ['About us','/about.html'], ['FAQ','/faq.html']]
+header.store-header
   .top-bar
+    .mobile-tools
+      button.icon-btn#menu-open(type='button' aria-label='Open menu' aria-controls='store-menu' aria-haspopup='dialog' aria-expanded='false')
+        +mark('menu')
+      button.icon-btn#search-open(type='button' aria-label='Search' aria-controls='store-search' aria-expanded='false')
+        +mark('search')
     a.logo(href='/') Lumière
     .account-links
+      a.profile-link(href=accountUrl aria-label=accountTitle)
+        +mark('user')
+        span= accountTitle
       if loggedIn
-        a(href='/profile.html') Profile
-        a(href='/orders.html') Orders
-        a(href='/cart.html') Cart (#{cartCount})
-        form(action='/logout' method='post')
-          input(type='hidden' name='_csrf' value=csrfToken)
-          button.text-action(type='submit') Log out
+        a.desktop-action(href='/orders.html')
+          +mark('orders')
+          | Orders
       else
-        a(href='/login.html') Log in
-        a(href='/register.html') Register
-  nav
-    a(href='/') Home
-    a(href='/shop.html') Shop All
-    a(href='/about.html') About Us
-    a(href='/faq.html') FAQ
-form.search(action='/shop' method='GET')
-  input(type='search' name='q' aria-label='Search candles' value=query placeholder='Search candles...')
-  button(type='submit') Search
+        a.desktop-action(href='/register.html') Register
+      a#cart-link(href='/cart.html' aria-label='Cart, ' + (cartCount || 0) + ' items')
+        +mark('cart')
+        span.cart-label Cart
+        span#cart-count(aria-live='polite')= cartCount || 0
+      if loggedIn
+        .desktop-action
+          +signout
+  nav.desktop-links(aria-label='Main')
+    each page in pages
+      a(href=page[1])= page[0]
+  form#store-search.search(role='search' action='/shop' method='get')
+    input(type='search' name='q' aria-label='Search candles' value=query placeholder='Search candles…')
+    button(type='submit')
+      +mark('search')
+      | Search
+
+dialog#store-menu(aria-labelledby='menu-heading')
+  .drawer-head
+    span#menu-heading.logo Lumière
+    button.icon-btn#menu-close(type='button' aria-label='Close menu' autofocus)
+      +mark('close')
+  nav(aria-label='Main menu')
+    each page in pages
+      a(href=page[1])
+        = page[0]
+        +mark('arrow')
+    .drawer-account
+      a(href=accountUrl)
+        +mark('user')
+        = accountTitle
+      if loggedIn
+        a(href='/orders.html')
+          +mark('orders')
+          | Order history
+      else
+        a(href='/register.html') Create account
+      a(href='/cart.html')
+        +mark('cart')
+        | Shopping cart
+      if loggedIn
+        +signout
