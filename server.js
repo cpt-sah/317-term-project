@@ -4,6 +4,10 @@ const products = require('./products.json');
 
 const app = express();
 
+if (process.env.RENDER === 'true') {
+    app.set('trust proxy', 1);
+}
+
 app.set('view engine', 'pug');
 app.set('views', path.join(__dirname, 'views'));
 
@@ -46,7 +50,7 @@ app.use(session({
     secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
-    cookie: { httpOnly: true, sameSite: 'lax', secure: false,
+    cookie: { httpOnly: true, sameSite: 'lax', secure: process.env.RENDER === 'true',
         maxAge: 24 * 60 * 60 * 1000 }
 }));
 
@@ -341,6 +345,8 @@ for (const name of ['banner','gift-set','decorative','scented']) {
 app.use((req, res) => res.status(404).render('404'));
 
 // Start server
-app.listen(3000, () => {
-    console.log('http://localhost:3000');
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Server running on port ${PORT}`);
 });
